@@ -1,26 +1,28 @@
 {
-  "name": "lightrise",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
-    "@fontsource-variable/urbanist": "^5.2.6",
-    "next": "^15.5.4",
-    "nodemailer": "^6.10.1",
-    "qrcode.react": "^4.2.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.13",
-    "tailwindcss": "^4.1.13"
-  }
+    "name": "lightrise",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
+        "@fontsource-variable/urbanist": "^5.2.6",
+        "next": "^15.5.29",
+        "nodemailer": "^6.10.1",
+        "qrcode.react": "^4.2.0",
+        "react": "19.1",
+        "react-dom": "19.1"
+    },
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4.1.13",
+        "tailwindcss": "^4.1.13"
+    },
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start"
+    },
+    "private": true
 }
