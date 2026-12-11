@@ -4,7 +4,7 @@ import Icon from './Icon';
 /* Small building blocks shared by every page */
 
 export function Section({ id, tone = 'plain', className = '', children }) {
-  const tones = { plain: '', tint: 'bg-gold/15', green: 'bg-green text-cream', deep: 'bg-deep text-cream' };
+  const tones = { plain: '', tint: 'bg-[var(--tint)]', green: 'bg-green text-cream', deep: 'bg-deep text-cream' };
   return (
     <section id={id} className={`px-[max(5vw,16px)] py-[clamp(56px,7vw,104px)] ${tones[tone]} ${className}`}>
       <div className="mx-auto max-w-[1240px]">{children}</div>
