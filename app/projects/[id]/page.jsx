@@ -6,6 +6,7 @@ import ToronetBox from '@/components/ToronetBox';
 import Icon from '@/components/Icon';
 import { Section, Ticks, Empty } from '@/components/ui';
 import { projects, statusLabel, naira } from '@/lib/data';
+import { toronetEnabled } from '@/lib/toronet';
 
 export function generateStaticParams() {
   return projects.map(p => ({ id: p.id }));
@@ -61,7 +62,8 @@ export default async function Project({ params }) {
                 </>
               )}
             </div>
-            <ToronetBox label={p.title} />
+            <ToronetBox enabled={toronetEnabled()} label={p.title} />
+            {toronetEnabled() && <Link href={`/give?project=${p.id}#donate`} className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-gold px-7 text-[17px] font-bold text-[#1b1407] transition hover:-translate-y-0.5">Give to this project</Link>}
             <Link href="/get-involved?role=Volunteer#contact" className="flex items-center gap-4 rounded-3xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-gold">
               <span className="grid h-[52px] w-[52px] flex-none place-items-center rounded-2xl bg-gold/20 text-goldd"><Icon name="heart" /></span>
               <span><b className="block font-display text-[19px] font-extrabold">Volunteer on this project</b><span className="text-[15px] text-mute">Join the visit or help prepare.</span></span>

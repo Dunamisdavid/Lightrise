@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Motes from '@/components/Motes';
 import GiftPicker from '@/components/GiftPicker';
+import { toronetEnabled } from '@/lib/toronet';
 import ToronetBox from '@/components/ToronetBox';
 import Gallery from '@/components/Gallery';
 import Icon from '@/components/Icon';
@@ -123,7 +124,8 @@ export default function Home() {
             <p className="mt-4 text-[17px] text-mute">LIGHTRISE runs as a project on Toronet, so gifts go into one project wallet that we account for openly. You choose the project; we report what it achieved.</p>
             <Button href="/give" className="mt-5">How to give</Button>
           </div>
-          <ToronetBox />
+
+          <ToronetBox enabled={toronetEnabled()} />
         </div>
       </Section>
 

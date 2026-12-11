@@ -13,7 +13,9 @@
         "nodemailer": "^6.10.1",
         "qrcode.react": "^4.2.0",
         "react": "19.1",
-        "react-dom": "19.1"
+        "react-dom": "19.1",
+        "server-only": "^0.0.1",
+        "torosdk": "^0.5.0"
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.1.13",

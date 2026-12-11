@@ -1,18 +1,20 @@
 import Link from 'next/link';
 import PageHero, { Eyebrow } from '@/components/PageHero';
 import ToronetBox from '@/components/ToronetBox';
+import DonateForm from '@/components/DonateForm';
 import GiftPicker from '@/components/GiftPicker';
 import { ProjectList } from '@/components/ProjectCard';
 import { Section, Heading, IconBadge, Empty } from '@/components/ui';
-import { projects } from '@/lib/data';
+import { projects, naira } from '@/lib/data';
+import { toronetEnabled, walletRaised } from '@/lib/toronet';
 
 export const metadata = { title: 'Give', description: 'Give to a LIGHTRISE project through its Toronet project wallet.' };
 
 const steps = [
-  ['Choose a project', 'Pick one below, or give to LIGHTRISE as a whole.'],
-  ['Copy the wallet address', 'Copy it or scan the QR code.'],
-  ['Send from your Toronet wallet', 'Enter the amount you would like to give and confirm.'],
-  ['Let us know', 'Tell us through the form so we can thank you and send you the report.']
+  ['Choose an amount', 'Pick a project, or give where it is needed most.'],
+  ['Get transfer details', 'We create a payment account for your gift through Toronet.'],
+  ['Pay from your bank app', 'Send the exact amount from any Nigerian bank.'],
+  ['We confirm and report', 'Your gift lands in the project wallet, and we tell you what it achieved.']
 ];
 const promise = [
   ['Recorded', 'Every gift and every expense is recorded, project by project.'],
@@ -25,19 +27,26 @@ const other = [
   ['gift', 'Give items', 'Books, school supplies, clothing and hygiene materials for our outreaches.', 'Give']
 ];
 
-export default function Give() {
+export default async function Give({ searchParams }) {
+  const { amount, project } = await searchParams;
+  const enabled = toronetEnabled();
+  const raised = enabled ? await walletRaised() : null;
   const open = projects.filter(p => p.status !== 'completed');
+
   return (
     <>
       <PageHero eyebrow={<Eyebrow>Give</Eyebrow>} title="Give a child a reason to rise." image="/images/give-hero.webp" alt="Supplies packed with gold ribbon for an outreach">
         Your gift goes straight into the LIGHTRISE project wallet on Toronet, and we report exactly what it achieved.
+        {raised > 0 && <span className="mt-4 block text-base">Raised so far: <b className="font-display text-2xl text-gold">{naira(raised)}</b></span>}
       </PageHero>
 
-      <Section>
-        <div className="grid items-start gap-[clamp(24px,4vw,64px)] md:grid-cols-2">
-          <ToronetBox />
+      <Section id="donate">
+        <div className="grid items-start gap-[clamp(24px,4vw,64px)] md:grid-cols-[1.15fr_1fr]">
+          {enabled
+            ? <DonateForm projects={open.map(p => ({ id: p.id, title: p.title }))} defaultAmount={amount} defaultProject={project} />
+            : <ToronetBox />}
           <div className="rv">
-            <h2 className="text-[clamp(28px,3.4vw,40px)] font-extrabold">How to give through Toronet</h2>
+            <h2 className="text-[clamp(28px,3.4vw,40px)] font-extrabold">How giving works</h2>
             <ol className="mt-6 grid gap-3">
               {steps.map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[auto_1fr] items-start gap-4 rounded-[20px] border border-line bg-card px-5 py-[18px]">
@@ -57,7 +66,7 @@ export default function Give() {
 
       <Section tone="tint">
         <Heading title="Choose a project" lead="Each project has its own page with its needs, photos and progress." />
-        <div className="mt-8"><ProjectList list={open} empty={<Empty title="No open projects right now" text="You can still give to LIGHTRISE as a whole using the wallet above." />} /></div>
+        <div className="mt-8"><ProjectList list={open} empty={<Empty title="No open projects right now" text="You can still give to LIGHTRISE where it is needed most." />} /></div>
       </Section>
 
       <Section tone="deep">

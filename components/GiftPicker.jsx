@@ -23,8 +23,7 @@ export default function GiftPicker() {
         <p className="relative font-semibold text-sage">can provide</p>
         <h3 key={'t' + sel} className="pop relative mb-2.5 mt-1.5 text-[clamp(26px,3vw,34px)] font-extrabold">{g.title}</h3>
         <p className="relative mb-6 text-[17px] text-[#d6e1da]">{g.detail}</p>
-        <Link href="/give" className="relative inline-flex min-h-[48px] items-center rounded-full bg-gold px-6 font-bold text-[#1b1407] transition hover:-translate-y-0.5">Give through Toronet</Link>
-        <p className="relative mt-4 text-[13px] text-sage">{giftsNote}</p>
+        <Link href={`/give?amount=${g.amount}#donate`} className="relative inline-flex min-h-[48px] items-center rounded-full bg-gold px-6 font-bold text-[#1b1407] transition hover:-translate-y-0.5">Give through Toronet</Link>        <p className="relative mt-4 text-[13px] text-sage">{giftsNote}</p>
       </div>
     </div>
   );
